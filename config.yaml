@@ -1,0 +1,54 @@
+# GridFed-X configuration
+# Central parameters for SG-DERSet construction and the federated IDS experiments.
+
+dataset:
+  # Source mode: "synthetic" (no download needed) or "ton_iot" (use real TON_IoT CSV).
+  source: synthetic
+  # Path to the TON_IoT Network CSV when source: ton_iot.
+  # Download from: https://research.unsw.edu.au/projects/toniot-datasets
+  # (use the Network dataset, e.g. Train_Test_Network.csv or the full Network CSVs)
+  ton_iot_csv: data/raw/Train_Test_Network.csv
+  # DER protocol filter applied to TON_IoT flows:
+  #   "der_ports" = strict Modbus(502)/DNP3(20000)/IEC61850(102) port filter
+  #   "tcp_udp"   = keep all TCP/UDP flows (matches the paper's 210,762-flow result)
+  ton_iot_filter: tcp_udp
+
+  # Per-class sample counts (Table II proportions). Scale up via size_multiplier.
+  # For the full paper-scale run set source: ton_iot (TON_IoT yields ~210k flows).
+  class_counts:
+    Benign: 6000
+    FDIA: 1800
+    DDoS: 1800
+    Scanning: 1200
+    Ransomware: 1200
+    Backdoor: 1200
+    Injection: 1050
+    Password: 750
+  size_multiplier: 1.0   # scale all synthetic class counts
+  test_size: 0.20        # stratified train/test split
+  shuffle: true
+  seed: 42
+
+federated:
+  n_nodes: 10
+  dirichlet_beta: 0.5    # Non-IID partitioning concentration
+  rounds: 20
+  node_dropout: 0.20     # fraction of nodes randomly unavailable per round
+  seed: 42
+
+model:
+  # RF hyperparameters. Paper results section: 50 trees / depth 15.
+  # (Methodology section cites 100 trees / depth 20 — set here to override.)
+  n_estimators: 50
+  criterion: gini
+  max_depth: 15
+  min_samples_leaf: 2
+  n_jobs: -1
+  seed: 42
+
+explainability:
+  top_k: 10              # top features to report in MDI ranking
+
+output:
+  data_dir: data/sg_derset
+  results_dir: results

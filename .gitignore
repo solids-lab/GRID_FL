@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+!data/raw/.gitkeep
+data/sg_derset/*.npz
+data/sg_derset/*.json
+results/*.png
+results/*.json
+results/*.txt
+results/*.md
+.DS_Store

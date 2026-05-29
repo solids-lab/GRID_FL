@@ -1,0 +1,219 @@
+# GridFed-X 10-node Docker testbed (paper Section V).
+# Build the dataset on the host first:  python scripts/01_build_dataset.py
+# Then:  docker compose -f docker/docker-compose.yml up --build
+#
+# Override the aggregation strategy:  GRIDFEDX_STRATEGY=fedavg docker compose ... up
+name: gridfedx
+
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: gridfedx:latest
+    command: python server.py
+    environment:
+      - SERVER_ADDRESS=0.0.0.0:8080
+      - GRIDFEDX_STRATEGY=${GRIDFEDX_STRATEGY:-entropy}
+      - NUM_ROUNDS=${NUM_ROUNDS:-20}
+      - MIN_CLIENTS=10
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+      - ../results:/app/results
+    networks:
+      - der_overlay
+
+  client0:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=0
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client1:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=1
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client2:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=2
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client3:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=3
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client4:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=4
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client5:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=5
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client6:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=6
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client7:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=7
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client8:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=8
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+  client9:
+    image: gridfedx:latest
+    depends_on:
+      - server
+    command: python client.py
+    environment:
+      - NODE_ID=9
+      - SERVER_ADDRESS=server:8080
+      - GRIDFEDX_CONFIG=/app/config.yaml
+    volumes:
+      - ../data:/app/data:ro
+    networks:
+      - der_overlay
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+
+networks:
+  der_overlay:
+    driver: bridge
