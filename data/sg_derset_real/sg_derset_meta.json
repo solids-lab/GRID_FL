@@ -1,0 +1,64 @@
+{
+  "feature_names": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "src_pkts",
+    "dst_pkts",
+    "src_ip_bytes",
+    "dst_ip_bytes",
+    "missed_bytes",
+    "src_port",
+    "dst_port",
+    "dns_qclass",
+    "dns_qtype",
+    "dns_rcode",
+    "http_request_body_len",
+    "http_response_body_len",
+    "proto",
+    "service",
+    "conn_state"
+  ],
+  "class_names": [
+    "Benign",
+    "FDIA",
+    "DDoS",
+    "Scanning",
+    "Ransomware",
+    "Backdoor",
+    "Injection",
+    "Password"
+  ],
+  "n_train": 168609,
+  "n_test": 42153,
+  "train_class_distribution": {
+    "Benign": 39900,
+    "FDIA": 788,
+    "DDoS": 48000,
+    "Scanning": 16000,
+    "Ransomware": 15921,
+    "Backdoor": 16000,
+    "Injection": 16000,
+    "Password": 16000
+  },
+  "test_class_distribution": {
+    "Benign": 9976,
+    "FDIA": 197,
+    "DDoS": 12000,
+    "Scanning": 4000,
+    "Ransomware": 3980,
+    "Backdoor": 4000,
+    "Injection": 4000,
+    "Password": 4000
+  },
+  "attack_ttp": {
+    "Benign": "\u2014",
+    "FDIA": "T0831",
+    "DDoS": "T0814",
+    "Scanning": "T0846",
+    "Ransomware": "T0886",
+    "Backdoor": "T0839",
+    "Injection": "T0856",
+    "Password": "T0812"
+  }
+}

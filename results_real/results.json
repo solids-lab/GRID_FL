@@ -1,0 +1,266 @@
+{
+  "table3": {
+    "Centralized RF": {
+      "accuracy": 0.9891348183996395,
+      "macro_f1": 0.9573075571903821,
+      "macro_precision": 0.946737668169261,
+      "macro_recall": 0.9728150348060387
+    },
+    "Local Only": {
+      "accuracy": 0.9843901976134557,
+      "macro_f1": 0.9475234832417525,
+      "macro_precision": 0.9398189708712266,
+      "macro_recall": 0.9581856507050059
+    },
+    "FedAvg": {
+      "accuracy": 0.9847934903802814,
+      "macro_f1": 0.9492757899636572,
+      "macro_precision": 0.9427009245193003,
+      "macro_recall": 0.9587238572484259
+    },
+    "GridFed-X (Ours)": {
+      "accuracy": 0.9846511517566958,
+      "macro_f1": 0.9483643675814718,
+      "macro_precision": 0.9385217680118553,
+      "macro_recall": 0.9628066221701941
+    }
+  },
+  "convergence": {
+    "FedAvg": [
+      0.9459069486441858,
+      0.9487648304833053,
+      0.9469243093025512,
+      0.9463239089393828,
+      0.9487973744284941,
+      0.9483212958746137,
+      0.9494126063252264,
+      0.9474676944876773,
+      0.9170010831422593,
+      0.9502675442712305,
+      0.9493029515027969,
+      0.9501128589705841,
+      0.9481515478029621,
+      0.9470630961898354,
+      0.9486491942615856,
+      0.9499379286728964,
+      0.9417786985049375,
+      0.9473503249550866,
+      0.9488964954165242,
+      0.9492757899636572
+    ],
+    "GridFed-X": [
+      0.943759611232384,
+      0.9460156962954684,
+      0.9453343342276883,
+      0.943832755184874,
+      0.9473223772601471,
+      0.938630392302455,
+      0.947225331905234,
+      0.9460018258414804,
+      0.9161697729721969,
+      0.9474535161693847,
+      0.9454026028052603,
+      0.9487840101361555,
+      0.946857727700888,
+      0.9495880778447949,
+      0.9469271315549675,
+      0.9472172771471099,
+      0.9436572721583056,
+      0.9462194378644706,
+      0.9471191962031918,
+      0.9483643675814718
+    ]
+  },
+  "mdi_topk": [
+    {
+      "feature": "src_ip_bytes",
+      "importance": 0.14730302435208154
+    },
+    {
+      "feature": "dst_port",
+      "importance": 0.138885170695736
+    },
+    {
+      "feature": "duration",
+      "importance": 0.10535388687584046
+    },
+    {
+      "feature": "src_port",
+      "importance": 0.09652250805871668
+    },
+    {
+      "feature": "conn_state",
+      "importance": 0.08929203847734235
+    },
+    {
+      "feature": "src_bytes",
+      "importance": 0.07698479988929828
+    },
+    {
+      "feature": "dst_ip_bytes",
+      "importance": 0.07305915077017541
+    },
+    {
+      "feature": "src_pkts",
+      "importance": 0.06834697091793214
+    },
+    {
+      "feature": "dst_pkts",
+      "importance": 0.06679018020369908
+    },
+    {
+      "feature": "dst_bytes",
+      "importance": 0.0443113793054059
+    }
+  ],
+  "mdi_full": [
+    {
+      "feature": "src_ip_bytes",
+      "importance": 0.14730302435208154
+    },
+    {
+      "feature": "dst_port",
+      "importance": 0.138885170695736
+    },
+    {
+      "feature": "duration",
+      "importance": 0.10535388687584046
+    },
+    {
+      "feature": "src_port",
+      "importance": 0.09652250805871668
+    },
+    {
+      "feature": "conn_state",
+      "importance": 0.08929203847734235
+    },
+    {
+      "feature": "src_bytes",
+      "importance": 0.07698479988929828
+    },
+    {
+      "feature": "dst_ip_bytes",
+      "importance": 0.07305915077017541
+    },
+    {
+      "feature": "src_pkts",
+      "importance": 0.06834697091793214
+    },
+    {
+      "feature": "dst_pkts",
+      "importance": 0.06679018020369908
+    },
+    {
+      "feature": "dst_bytes",
+      "importance": 0.0443113793054059
+    },
+    {
+      "feature": "service",
+      "importance": 0.04020763177563315
+    },
+    {
+      "feature": "proto",
+      "importance": 0.03343027585786801
+    },
+    {
+      "feature": "dns_qtype",
+      "importance": 0.009277505376426456
+    },
+    {
+      "feature": "dns_qclass",
+      "importance": 0.007951282329842112
+    },
+    {
+      "feature": "dns_rcode",
+      "importance": 0.0011796397690741454
+    },
+    {
+      "feature": "missed_bytes",
+      "importance": 0.0007964249939804741
+    },
+    {
+      "feature": "http_response_body_len",
+      "importance": 0.0003069093447520051
+    },
+    {
+      "feature": "http_request_body_len",
+      "importance": 1.2210061959675926e-06
+    }
+  ],
+  "partition_summary": [
+    {
+      "node": 0,
+      "samples": 16053,
+      "entropy": 2.1052
+    },
+    {
+      "node": 1,
+      "samples": 13030,
+      "entropy": 2.1919
+    },
+    {
+      "node": 2,
+      "samples": 10494,
+      "entropy": 1.8868
+    },
+    {
+      "node": 3,
+      "samples": 42778,
+      "entropy": 2.1238
+    },
+    {
+      "node": 4,
+      "samples": 15124,
+      "entropy": 2.229
+    },
+    {
+      "node": 5,
+      "samples": 22809,
+      "entropy": 1.7004
+    },
+    {
+      "node": 6,
+      "samples": 12035,
+      "entropy": 1.6526
+    },
+    {
+      "node": 7,
+      "samples": 18356,
+      "entropy": 2.1282
+    },
+    {
+      "node": 8,
+      "samples": 10872,
+      "entropy": 1.6502
+    },
+    {
+      "node": 9,
+      "samples": 7058,
+      "entropy": 1.936
+    }
+  ],
+  "class_distribution": {
+    "train": {
+      "Benign": 39900,
+      "FDIA": 788,
+      "DDoS": 48000,
+      "Scanning": 16000,
+      "Ransomware": 15921,
+      "Backdoor": 16000,
+      "Injection": 16000,
+      "Password": 16000
+    },
+    "test": {
+      "Benign": 9976,
+      "FDIA": 197,
+      "DDoS": 12000,
+      "Scanning": 4000,
+      "Ransomware": 3980,
+      "Backdoor": 4000,
+      "Injection": 4000,
+      "Password": 4000
+    }
+  },
+  "n_train": 168609,
+  "n_test": 42153
+}

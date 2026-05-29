@@ -5,6 +5,8 @@ data/raw/*
 !data/raw/.gitkeep
 data/sg_derset/*.npz
 data/sg_derset/*.json
+# Real-data build artifacts: ignore the large .npz, keep the tiny meta JSON.
+data/sg_derset_real/*.npz
 results/*.png
 results/*.json
 results/*.txt

@@ -1,0 +1,46 @@
+# GridFed-X configuration — REAL TON_IoT run (paper-scale).
+# Builds SG-DERSet from the real TON_IoT Network CSV (211,043 flows -> 210,762
+# after the TCP/UDP filter, matching the paper). Outputs to results_real/.
+
+dataset:
+  source: ton_iot
+  ton_iot_csv: data/raw/train_test_network.csv
+  ton_iot_filter: tcp_udp   # keep TCP/UDP flows -> 210,762 (paper's count)
+
+  # class_counts / size_multiplier are ignored when source: ton_iot
+  # (class sizes come from the real corpus).
+  class_counts:
+    Benign: 6000
+    FDIA: 1800
+    DDoS: 1800
+    Scanning: 1200
+    Ransomware: 1200
+    Backdoor: 1200
+    Injection: 1050
+    Password: 750
+  size_multiplier: 1.0
+  test_size: 0.20           # 168,609 train / 42,153 test (paper)
+  shuffle: true
+  seed: 42
+
+federated:
+  n_nodes: 10
+  dirichlet_beta: 0.5
+  rounds: 20
+  node_dropout: 0.20
+  seed: 42
+
+model:
+  n_estimators: 50
+  criterion: gini
+  max_depth: 15
+  min_samples_leaf: 2
+  n_jobs: -1
+  seed: 42
+
+explainability:
+  top_k: 10
+
+output:
+  data_dir: data/sg_derset_real
+  results_dir: results_real

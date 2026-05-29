@@ -39,7 +39,7 @@ def load_ton_iot(csv_path: str, der_filter: str = "tcp_udp") -> pd.DataFrame:
         result); "der_ports" applies the strict Modbus/DNP3/IEC61850 port filter.
     """
     df = pd.read_csv(csv_path, low_memory=False)
-    df.columns = [c.strip().lower() for c in df.columns]
+    df.columns = [c.lstrip("﻿").strip().lower() for c in df.columns]
 
     if "type" not in df.columns:
         raise ValueError("TON_IoT CSV missing 'type' column; expected the Network dataset.")

@@ -1,0 +1,14 @@
+              precision    recall  f1-score   support
+
+      Benign     0.9755    0.9967    0.9860      1200
+        FDIA     0.9971    0.9444    0.9700       360
+        DDoS     1.0000    1.0000    1.0000       360
+    Scanning     1.0000    1.0000    1.0000       240
+  Ransomware     1.0000    1.0000    1.0000       240
+    Backdoor     1.0000    1.0000    1.0000       240
+   Injection     0.9853    0.9571    0.9710       210
+    Password     1.0000    0.9933    0.9967       150
+
+    accuracy                         0.9887      3000
+   macro avg     0.9947    0.9864    0.9905      3000
+weighted avg     0.9888    0.9887    0.9886      3000
